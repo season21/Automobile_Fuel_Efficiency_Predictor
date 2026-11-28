@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automobile Fuel Efficiency Predictor</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background: #f2f5f3;
+            color: #20312a;
+            font-family: Arial, sans-serif;
+        }
+        main {
+            box-sizing: border-box;
+            width: min(92vw, 440px);
+            padding: 2rem;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px #173c291a;
+        }
+        h1 { margin-top: 0; font-size: 1.55rem; }
+        p { line-height: 1.5; }
+        label { display: block; margin: 1.25rem 0 .4rem; font-weight: 700; }
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: .8rem;
+            border: 1px solid #aebbb3;
+            border-radius: 7px;
+            font-size: 1rem;
+        }
+        button {
+            margin-top: 1rem;
+            border: 0;
+            background: #197345;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result { margin-bottom: 0; font-size: 1.15rem; font-weight: 700; }
+        .error { color: #a32121; }
+        .note { color: #53635a; font-size: .92rem; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>🚗 Fuel Efficiency Predictor</h1>
+    <p>This model uses horsepower to estimate a car's fuel efficiency in miles per gallon (MPG).</p>
+    <form action="{{ url_for('predict') }}" method="post">
+        <label for="horsepower">Horsepower</label>
+        <input id="horsepower" name="horsepower" type="number" min="0.1" step="any"
+               value="{{ request.form.get('horsepower', '') }}" required>
+        <button type="submit">Predict MPG</button>
+    </form>
+    {% if prediction_text %}<p class="result" role="status">{{ prediction_text }}</p>{% endif %}
+    {% if error_text %}<p class="result error" role="alert">{{ error_text }}</p>{% endif %}
+    <p class="note">This is an estimate from a simple model trained using horsepower alone.</p>
+</main>
+</body>
+</html>

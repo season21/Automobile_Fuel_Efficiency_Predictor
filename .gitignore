@@ -1,0 +1,5 @@
+# Local Python environment and generated files
+fuel/
+__pycache__/
+.ipynb_checkpoints/
+*.bak
